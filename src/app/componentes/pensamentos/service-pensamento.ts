@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Pensamento } from './pensamento';
@@ -12,8 +12,13 @@ export class ServicePensamento {
 
   private readonly API = 'http://localhost:3000/pensamentos'
 
-  listar(): Observable<Pensamento[]> {
-    return this.http.get<Pensamento[]>(this.API)
+  listar(pagina: number): Observable<Pensamento[]> {
+    const itensPorPagina = 6;
+
+    let params = new HttpParams()
+    .set('_page', pagina)
+    .set('_limit', itensPorPagina)
+    return this.http.get<Pensamento[]>(this.API, {params})
   }
 
   criarPensamento(pensamento: Pensamento): Observable<Pensamento> {

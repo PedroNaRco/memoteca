@@ -2,20 +2,31 @@
     <header class="header">
         <h2>Editar Pensamento</h2>
     </header>
-    <form>
+    <form [formGroup]="formulario" *ngIf="formulario">
         <label for="pensamento">Pensamento</label>
-        <input type="text" class="textarea" id="pensamento" name="pensamento" placeholder="Digite o conteúdo do pensamento"
-            [(ngModel)]="pensamento.conteudo">
+        <input type="text" class="textarea" id="pensamento" formControlName="conteudo"
+            placeholder="Digite o conteúdo do pensamento">
+        <div class="menssagem_erro"
+            *ngIf="formulario.get('conteudo')?.errors?.['required'] && formulario.get('conteudo')?.touched">
+            Pensamento é obrigatório!
+        </div>
 
         <label for="Autoria">Autoria</label>
-        <input type="text" class="input" id="Autoria" name="Autoria" placeholder="Digite o autor do pensamento"
-            [(ngModel)]="pensamento.autoria">
-
+        <input type="text" class="input" id="Autoria" formControlName="autoria"
+            placeholder="Digite o autor do pensamento">
+        <div class="menssagem_erro"
+            *ngIf="formulario.get('autoria')?.errors?.['required'] && formulario.get('autoria')?.touched">
+            Autoria é obrigatória!
+        </div>
+        <div class="menssagem_erro"
+            *ngIf="formulario.get('autoria')?.errors?.['minlength'] && formulario.get('autoria')?.touched">
+            Autoria deve ter pelo menos 5 caracteres!
+        </div>
         <label>Selecione o modelo do card</label>
         <div class="container-radio">
             <div class="radio-modelo">
                 <label for="modelo1">
-                    <input type="radio" name="modelo-card" id="modelo1" value="modelo1" [(ngModel)]="pensamento.modelo">
+                    <input type="radio" formControlName="modelo" id="modelo1" value="modelo1">
                     <div class="custom-radio">
                         <span></span>
                     </div>
@@ -24,13 +35,13 @@
                 Prévia:
                 <div class="modelo modelo1 ff-roboto-mono">
                     <img src="/app/assets/imagens/modelo1.png" alt="modelo1">
-                    <p class="conteudo">{{pensamento.conteudo}}</p>
-                    <p class="autoria">{{pensamento.autoria}}</p>
+                    <p class="conteudo">{{formulario.get('conteudo')?.value}}</p>
+                    <p class="autoria">{{formulario.get('autoria')?.value}}</p>
                 </div>
             </div>
             <div class="radio-modelo">
                 <label for="modelo2">
-                    <input type="radio" name="modelo-card" id="modelo2" value="modelo2" [(ngModel)]="pensamento.modelo">
+                    <input type="radio" formControlName="modelo" id="modelo2" value="modelo2">
                     <div class="custom-radio">
                         <span></span>
                     </div>
@@ -39,13 +50,13 @@
                 Prévia:
                 <div class="modelo modelo2 ff-roboto-mono">
                     <img src="/app/assets/imagens/modelo2.png" alt="modelo2">
-                    <p class="conteudo">{{pensamento.conteudo}}</p>
-                    <p class="autoria">{{pensamento.autoria}}</p>
+                    <p class="conteudo">{{formulario.get('conteudo')?.value}}</p>
+                    <p class="autoria">{{formulario.get('autoria')?.value}}</p>
                 </div>
             </div>
             <div class="radio-modelo">
                 <label for="modelo3">
-                    <input type="radio" name="modelo-card" id="modelo3" value="modelo3" [(ngModel)]="pensamento.modelo">
+                    <input type="radio" formControlName="modelo" id="modelo3" value="modelo3">
                     <div class="custom-radio">
                         <span></span>
                     </div>
@@ -54,13 +65,14 @@
                 Prévia:
                 <div class="modelo modelo3 ff-roboto-mono">
                     <img src="/app/assets/imagens/modelo3.png" alt="modelo3">
-                    <p class="conteudo">{{pensamento.conteudo}}</p>
-                    <p class="autoria">{{pensamento.autoria}}</p>
+                    <p class="conteudo">{{formulario.get('conteudo')?.value}}</p>
+                    <p class="autoria">{{formulario.get('autoria')?.value}}</p>
                 </div>
             </div>
         </div>
         <div class="acoes">
-            <button type="button" class="botao" (click)="editarPensamento()">Salvar</button>
+            <button type="button" class="botao" (click)="editarPensamento()" [disabled]="formulario.invalid"
+                [ngClass]="habilitarBotao()">Salvar</button>
             <button type="button" class="botao" (click)="cancelarPensamento()">Cancelar</button>
         </div>
     </form>
