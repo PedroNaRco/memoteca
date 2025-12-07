@@ -1,0 +1,67 @@
+<section class="container criar-pensamentos ff-inter">
+    <header class="header">
+        <h2>Adicionar Pensamento</h2>
+    </header>
+    <form>
+        <label for="pensamento">Pensamento</label>
+        <input type="text" class="textarea" id="pensamento" name="pensamento" placeholder="Digite o conteúdo do pensamento"
+            [(ngModel)]="pensamento.conteudo">
+
+        <label for="Autoria">Autoria</label>
+        <input type="text" class="input" id="Autoria" name="Autoria" placeholder="Digite o autor do pensamento"
+            [(ngModel)]="pensamento.autoria">
+
+        <label>Selecione o modelo do card</label>
+        <div class="container-radio">
+            <div class="radio-modelo">
+                <label for="modelo1">
+                    <input type="radio" name="modelo-card" id="modelo1" value="modelo1" [(ngModel)]="pensamento.modelo">
+                    <div class="custom-radio">
+                        <span></span>
+                    </div>
+                    <span class="modelo1">Modelo 1</span>
+                </label>
+                Prévia:
+                <div class="modelo modelo1 ff-roboto-mono">
+                    <img src="/app/assets/imagens/modelo1.png" alt="modelo1">
+                    <p class="conteudo">{{pensamento.conteudo}}</p>
+                    <p class="autoria">{{pensamento.autoria}}</p>
+                </div>
+            </div>
+            <div class="radio-modelo">
+                <label for="modelo2">
+                    <input type="radio" name="modelo-card" id="modelo2" value="modelo2" [(ngModel)]="pensamento.modelo">
+                    <div class="custom-radio">
+                        <span></span>
+                    </div>
+                    <span class="modelo2">Modelo 2</span>
+                </label>
+                Prévia:
+                <div class="modelo modelo2 ff-roboto-mono">
+                    <img src="/app/assets/imagens/modelo2.png" alt="modelo2">
+                    <p class="conteudo">{{pensamento.conteudo}}</p>
+                    <p class="autoria">{{pensamento.autoria}}</p>
+                </div>
+            </div>
+            <div class="radio-modelo">
+                <label for="modelo3">
+                    <input type="radio" name="modelo-card" id="modelo3" value="modelo3" [(ngModel)]="pensamento.modelo">
+                    <div class="custom-radio">
+                        <span></span>
+                    </div>
+                    <span class="modelo3">Modelo 3</span>
+                </label>
+                Prévia:
+                <div class="modelo modelo3 ff-roboto-mono">
+                    <img src="/app/assets/imagens/modelo3.png" alt="modelo3">
+                    <p class="conteudo">{{pensamento.conteudo}}</p>
+                    <p class="autoria">{{pensamento.autoria}}</p>
+                </div>
+            </div>
+        </div>
+        <div class="acoes">
+            <button type="button" class="botao" (click)="salvarPensamento()">Salvar</button>
+            <button type="button" class="botao" (click)="cancelarPensamento()">Cancelar</button>
+        </div>
+    </form>
+</section>

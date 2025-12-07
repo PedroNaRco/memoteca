@@ -1,3 +1,29 @@
 import { Routes } from '@angular/router';
+import { CriarPensamento } from './componentes/pensamentos/criar-pensamento/criar-pensamento';
+import { ListarPensamento } from './componentes/pensamentos/listar-pensamento/listar-pensamento';
+import { ExcluirPensamento } from './componentes/pensamentos/excluir-pensamento/excluir-pensamento';
+import { EditarPensamento } from './componentes/pensamentos/editar-pensamento/editar-pensamento';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+    {
+        path: '',
+        redirectTo: 'listarPensamentos',
+        pathMatch: 'full'
+    },
+    {
+        path: 'criarPensamento',
+        component: CriarPensamento
+    },
+    {
+        path: 'listarPensamentos',
+        component: ListarPensamento
+    },
+    {
+        path: 'pensamentos/excluirPensamento/:id',
+        component: ExcluirPensamento
+    },
+    {
+        path: 'pensamentos/editarPensamento/:id',
+        component: EditarPensamento
+    }
+];

@@ -1,0 +1,46 @@
+{
+  "pensamentos": [
+    {
+      "id": "1",
+      "conteudo": "Comunicação entre componentes",
+      "autoria": "Pedro",
+      "modelo": "modelo1"
+    },
+    {
+      "id": "2",
+      "conteudo": "Comunicação entre componentes",
+      "autoria": "Pedro",
+      "modelo": "modelo2"
+    },
+    {
+      "id": "3",
+      "conteudo": "Comunicação entre componentes",
+      "autoria": "Pedro",
+      "modelo": "modelo3"
+    },
+    {
+      "id": "c671",
+      "conteudo": "Aprendendo angular 123",
+      "autoria": "Pedro123",
+      "modelo": "modelo1"
+    },
+    {
+      "id": "35da",
+      "conteudo": "Aprendendo angular 1231231231",
+      "autoria": "Pedro123123113",
+      "modelo": "modelo1"
+    },
+    {
+      "id": "7110",
+      "conteudo": "Aprendendo angular 1231231231",
+      "autoria": "Pedro123123113",
+      "modelo": "modelo1"
+    },
+    {
+      "id": "72e7",
+      "conteudo": "dwadada",
+      "autoria": "Pedroawddaw",
+      "modelo": "modelo1"
+    }
+  ]
+}
